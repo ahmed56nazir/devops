@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: task1-nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: task1-nginx
+  template:
+    metadata:
+      labels:
+        app: task1-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
