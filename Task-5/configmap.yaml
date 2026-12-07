@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: task5
+data:
+  APP_NAME: "Cloud DevOps Task 5"
+  APP_ENV: "development"
+  APP_VERSION: "2.0"
+  WELCOME_MESSAGE: "ConfigMap updated successfully"
