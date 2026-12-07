@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: task6-ingress
+  namespace: task6
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: task6.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: task6-clusterip
+                port:
+                  number: 80
