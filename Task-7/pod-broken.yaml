@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-web
+  namespace: task7
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: broken-web
+  template:
+    metadata:
+      labels:
+        app: broken-web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:invalid-task7-tag
+          ports:
+            - containerPort: 80
